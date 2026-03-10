@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Navigator’s Journey | Interactive Ecosystem</title>
+    
+    <!-- Chosen Palette: Warm Educational (Off-White Background #FDFBF7, Navy Blue Primary #1E3A8A, Warm Amber Secondary #D97706, Slate Text #334155) -->
+    <!-- Application Structure Plan: The SPA uses a linear storytelling dashboard structure. It starts with a Hero section to establish the paradigm shift, moves into 'The Problem' using interactive charts to validate the need. It then introduces 'The Solution' via a tabbed Phygital explorer to avoid text fatigue. 'The Journey' utilizes an interactive timeline for the 18-week roadmap, and 'Gamification & Daily Integration' are presented as modular, easily digestible cards. This flow logically guides the user from problem identification to structural solution, timeline, and daily practical application, maximizing comprehension of a complex educational framework. -->
+    <!-- Visualization & Content Choices: 
+         - Report Info: Market Reality (Mental Health Stats) -> Goal: Inform/Shock -> Viz: Chart.js Donut Charts -> Interaction: Hover tooltips -> Justification: Immediate visual impact of the 40% and 57% stats -> Library: Chart.js (NO SVG).
+         - Report Info: Curriculum Gaps -> Goal: Compare -> Viz: Interactive Hover Cards -> Interaction: Hover to reveal the Navigator's targeted need -> Justification: Saves space and creates an active discovery process for the user -> Method: CSS/Tailwind (NO SVG).
+         - Report Info: Phygital Architecture -> Goal: Organize -> Viz: Tabbed Interface -> Interaction: Click to switch between Physical Box and Digital Center -> Justification: Clearly delineates the two core components without overwhelming the user -> Method: Vanilla JS (NO SVG).
+         - Report Info: Semester Roadmap -> Goal: Change/Process -> Viz: Clickable Timeline -> Interaction: Click a phase to load its details -> Justification: Breaks down the 18 weeks into digestible chunks -> Method: Vanilla JS (NO SVG).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #334155;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .group:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-blue-900">
+
+    <nav class="fixed top-0 w-full z-50 glass-panel shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center font-bold text-xl text-blue-900 tracking-tight">
+                    <span class="text-2xl mr-2">🧭</span> THE NAVIGATOR
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#reality" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition">Market Reality</a>
+                    <a href="#phygital" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition">Phygital Architecture</a>
+                    <a href="#roadmap" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition">Semester Roadmap</a>
+                    <a href="#integration" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition">Integration & Impact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+        <section class="relative bg-blue-900 text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#D97706 1px, transparent 1px); background-size: 30px 30px;"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 relative z-10 text-center">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-800 text-amber-300 text-sm font-semibold tracking-wider mb-6 border border-blue-700">OBM EDUCATION PRESENTS</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Building the <span class="text-amber-500">Human</span><br>Before the Employee.
+                </h1>
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-blue-100 mb-10 leading-relaxed">
+                    An integrated educational ecosystem for Character Building and Life Skills in International Schools across Egypt & Saudi Arabia. A paradigm shift from pure academic achievement to holistic human capital development for Grades 7 to 12.
+                </p>
+                <a href="#reality" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-lg text-blue-900 bg-amber-400 hover:bg-amber-300 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Explore The Journey <span class="ml-2">↓</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="reality" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-4">The Market Reality: Academic Gap & Psychological Necessity</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl leading-relaxed">
+                        This section explores the critical challenges faced by students in the MENA region's top international schools. While curricula like IB, IGCSE, and American systems offer academic excellence, they frequently lack structural support for mental well-being and soft skills. Interact with the charts and cards below to understand the statistical reality and systemic gaps that "The Navigator" is designed to solve.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-inner">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-6 text-center border-b pb-4">The Cost of High-Stakes Academics</h3>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center">
+                            <div class="w-full md:w-1/2">
+                                <p class="text-sm font-medium text-slate-500 text-center mb-2">Anxiety & Depression Symptoms</p>
+                                <div class="chart-container">
+                                    <canvas id="anxietyChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <p class="text-sm font-medium text-slate-500 text-center mb-2">Feelings of Social Isolation</p>
+                                <div class="chart-container">
+                                    <canvas id="isolationChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">The Curriculum Gap Analysis</h3>
+                        <p class="text-slate-600 mb-6">Hover over each educational system to reveal its vulnerabilities and how The Navigator bridges the gap.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="group h-24 w-full perspective-1000">
+                                <div class="flip-card-inner relative w-full h-full rounded-xl shadow-md border border-gray-200">
+                                    <div class="flip-card-front absolute w-full h-full bg-white rounded-xl p-4 flex items-center justify-between z-10">
+                                        <div>
+                                            <h4 class="font-bold text-blue-900 text-lg">International Baccalaureate (IB)</h4>
+                                            <p class="text-sm text-green-600 font-medium">Strength: Critical Thinking & Research</p>
+                                        </div>
+                                        <div class="text-2xl">🌍</div>
+                                    </div>
+                                    <div class="flip-card-back absolute w-full h-full bg-blue-50 rounded-xl p-4 flex flex-col justify-center border-l-4 border-amber-500">
+                                        <p class="text-xs text-slate-500 uppercase font-bold mb-1">Gap: Immense workload / Burnout</p>
+                                        <p class="text-sm text-blue-900 font-semibold">Navigator Fix: Stress Management & Mental Well-being</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="group h-24 w-full perspective-1000">
+                                <div class="flip-card-inner relative w-full h-full rounded-xl shadow-md border border-gray-200">
+                                    <div class="flip-card-front absolute w-full h-full bg-white rounded-xl p-4 flex items-center justify-between z-10">
+                                        <div>
+                                            <h4 class="font-bold text-blue-900 text-lg">British System (IGCSE)</h4>
+                                            <p class="text-sm text-green-600 font-medium">Strength: Clear Structure & Standards</p>
+                                        </div>
+                                        <div class="text-2xl">🏛️</div>
+                                    </div>
+                                    <div class="flip-card-back absolute w-full h-full bg-blue-50 rounded-xl p-4 flex flex-col justify-center border-l-4 border-amber-500">
+                                        <p class="text-xs text-slate-500 uppercase font-bold mb-1">Gap: Rote learning / Exam focus</p>
+                                        <p class="text-sm text-blue-900 font-semibold">Navigator Fix: Soft Skills & Project-Based Learning</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="group h-24 w-full perspective-1000">
+                                <div class="flip-card-inner relative w-full h-full rounded-xl shadow-md border border-gray-200">
+                                    <div class="flip-card-front absolute w-full h-full bg-white rounded-xl p-4 flex items-center justify-between z-10">
+                                        <div>
+                                            <h4 class="font-bold text-blue-900 text-lg">American System</h4>
+                                            <p class="text-sm text-green-600 font-medium">Strength: Flexibility & Extracurriculars</p>
+                                        </div>
+                                        <div class="text-2xl">🗽</div>
+                                    </div>
+                                    <div class="flip-card-back absolute w-full h-full bg-blue-50 rounded-xl p-4 flex flex-col justify-center border-l-4 border-amber-500">
+                                        <p class="text-xs text-slate-500 uppercase font-bold mb-1">Gap: Lack of structure in habit-building</p>
+                                        <p class="text-sm text-blue-900 font-semibold">Navigator Fix: Time Management & Self-Discipline</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="phygital" class="py-20 bg-blue-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 text-center">
+                    <h2 class="text-3xl font-bold text-amber-400 mb-4">Product Architecture: The Phygital Framework</h2>
+                    <p class="text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
+                        To build robust habits without adding screen fatigue, The Navigator utilizes a "Phygital" model. This section details the seamless integration of a tactile, premium physical kit with an interactive, socially-driven digital platform. Click the tabs below to explore how the physical and digital realms interact to create a comprehensive learning ecosystem.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-2 md:p-4 shadow-2xl max-w-5xl mx-auto">
+                    <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 bg-slate-100 p-2 rounded-2xl mb-6">
+                        <button onclick="switchTab('physical')" id="tab-physical" class="flex-1 py-3 px-6 rounded-xl font-bold text-sm transition-all duration-300 bg-white shadow-sm text-blue-900">
+                            📦 The Navigator’s Box (Physical)
+                        </button>
+                        <button onclick="switchTab('digital')" id="tab-digital" class="flex-1 py-3 px-6 rounded-xl font-bold text-sm transition-all duration-300 text-slate-500 hover:bg-slate-200">
+                            📱 The Command Center (Digital)
+                        </button>
+                    </div>
+
+                    <div id="content-physical" class="p-6 md:p-8 animate-fade-in text-slate-800">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-900 mb-4">A Tactile Journey</h3>
+                                <p class="text-slate-600 mb-6 leading-relaxed">Delivered at the start of the semester, this premium box is designed with Design Thinking principles to engage students away from screens.</p>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start">
+                                        <span class="text-amber-500 text-xl mr-3">📓</span>
+                                        <div>
+                                            <strong class="block text-slate-800">The Quest Log</strong>
+                                            <span class="text-sm text-slate-500">A high-end journal for daily reflection, project planning, and personal goal mapping.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-amber-500 text-xl mr-3">🃏</span>
+                                        <div>
+                                            <strong class="block text-slate-800">Challenge Cards (52 Deck)</strong>
+                                            <span class="text-sm text-slate-500">Real-world tasks across Innovation, Tech, Design, Global Citizenship, and Critical Thinking.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-amber-500 text-xl mr-3">🗝️</span>
+                                        <div>
+                                            <strong class="block text-slate-800">The Physical Keys</strong>
+                                            <span class="text-sm text-slate-500">8 tokens representing Success Keys (Purpose, Passion, Planning, Persistence, etc.).</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-amber-500 text-xl mr-3">📈</span>
+                                        <div>
+                                            <strong class="block text-slate-800">Habit Streak Poster</strong>
+                                            <span class="text-sm text-slate-500">Wall-mounted visual tracker for sleep, reading, and exercise using specialized stickers.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 rounded-2xl p-8 flex items-center justify-center border-2 border-dashed border-amber-200 min-h-[300px]">
+                                <div class="text-center">
+                                    <div class="text-6xl mb-4">🧰</div>
+                                    <p class="font-bold text-blue-900">Premium Materials</p>
+                                    <p class="text-sm text-amber-700 mt-2">Tailored for Middle vs. High School</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-digital" class="p-6 md:p-8 hidden text-slate-800">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            <div class="bg-blue-50 rounded-2xl p-8 flex items-center justify-center border-2 border-dashed border-blue-200 min-h-[300px]">
+                                <div class="text-center">
+                                    <div class="text-6xl mb-4">🌐</div>
+                                    <p class="font-bold text-blue-900">The Compass App</p>
+                                    <p class="text-sm text-blue-700 mt-2">Strengthening classroom social bonds</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-900 mb-4">Digital Intelligence</h3>
+                                <p class="text-slate-600 mb-6 leading-relaxed">The app is not a replacement for teaching, but a catalyst for social connection and gamified classroom management.</p>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start">
+                                        <span class="text-blue-500 text-xl mr-3">🎲</span>
+                                        <div>
+                                            <strong class="block text-slate-800">Random Events</strong>
+                                            <span class="text-sm text-slate-500">Daily prompts imposing fun "laws", like "Appreciation Day" for thanking peers.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-blue-500 text-xl mr-3">⚔️</span>
+                                        <div>
+                                            <strong class="block text-slate-800">Boss Battles</strong>
+                                            <span class="text-sm text-slate-500">Collaborative team challenges merging academics with soft skills to defeat the "Dragon of Procrastination".</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-blue-500 text-xl mr-3">📊</span>
+                                        <div>
+                                            <strong class="block text-slate-800">Teacher Vibe Dashboard</strong>
+                                            <span class="text-sm text-slate-500">Real-time insights on student sentiment, allowing empathetic, non-intrusive mental health support.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="py-20 bg-[#FDFBF7]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-4">The Semester Roadmap & Gamification</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl leading-relaxed">
+                        Transformation doesn't happen overnight. This section maps out the 18-week semester chronologically. Select a phase on the interactive timeline below to understand the progression from group formation to final project execution. Below the timeline, explore the mathematical gamification engine that prioritizes consistency over sporadic effort.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-12">
+                    <div class="flex flex-col md:flex-row border-b border-slate-100 pb-8 mb-8">
+                        <div class="w-full md:w-1/3 pr-0 md:pr-8 mb-6 md:mb-0 border-r-0 md:border-r border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-4 uppercase tracking-wider text-sm">Select Journey Phase</h3>
+                            <div class="space-y-2">
+                                <button onclick="selectPhase(1)" id="btn-phase-1" class="w-full text-left px-4 py-3 rounded-lg border-l-4 border-amber-500 bg-amber-50 font-semibold text-blue-900 transition-colors">Phase 1: Induction Camp</button>
+                                <button onclick="selectPhase(2)" id="btn-phase-2" class="w-full text-left px-4 py-3 rounded-lg border-l-4 border-transparent hover:bg-slate-50 text-slate-600 transition-colors">Phase 2: Habits Mapping</button>
+                                <button onclick="selectPhase(3)" id="btn-phase-3" class="w-full text-left px-4 py-3 rounded-lg border-l-4 border-transparent hover:bg-slate-50 text-slate-600 transition-colors">Phase 3: Soft Skills Labs</button>
+                                <button onclick="selectPhase(4)" id="btn-phase-4" class="w-full text-left px-4 py-3 rounded-lg border-l-4 border-transparent hover:bg-slate-50 text-slate-600 transition-colors">Phase 4: Legacy Project</button>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-2/3 pl-0 md:pl-8 flex flex-col justify-center">
+                            <div id="phase-content" class="transition-opacity duration-300">
+                                <span class="inline-block py-1 px-3 rounded bg-blue-100 text-blue-800 text-xs font-bold mb-3">Weeks 1-2</span>
+                                <h4 class="text-2xl font-bold text-blue-900 mb-3">The Induction Camp</h4>
+                                <p class="text-slate-600 leading-relaxed mb-4">A two-day intensive "Ice-breaking" camp designed to form "Navigator Crews." The primary focus is shifting the students' perspective from "Me" to "We" via the <strong>Other People Mindset</strong>.</p>
+                                <div class="flex items-center text-sm text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                    <span class="mr-2">🎯</span> Goal: Establishing trust and baseline collaboration skills before academic pressures begin.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-slate-800 mb-6 text-center text-xl">The Gamification Engine: Intrinsic Motivation</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-blue-50 rounded-xl p-5 text-center">
+                                <div class="text-3xl mb-2">🔭</div>
+                                <h5 class="font-bold text-blue-900">Level 1: Explorer (G7-8)</h5>
+                                <p class="text-sm text-slate-600 mt-2">Focus on Collaboration & Social IQ via team systems.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 text-center border-2 border-amber-200 shadow-sm transform -translate-y-2">
+                                <div class="text-3xl mb-2">🏗️</div>
+                                <h5 class="font-bold text-amber-900">Level 2: Builder (G9-10)</h5>
+                                <p class="text-sm text-slate-600 mt-2">Focus on Time Management & Resilience via habit tracking.</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-5 text-center">
+                                <div class="text-3xl mb-2">🧭</div>
+                                <h5 class="font-bold text-blue-900">Level 3: Master (G11-12)</h5>
+                                <p class="text-sm text-slate-600 mt-2">Focus on Leadership & Entrepreneurship via Skill Trees.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-800 text-slate-300 rounded-xl p-6 font-mono text-sm text-center shadow-inner overflow-x-auto">
+                            <div class="mb-2 text-slate-400 text-xs uppercase tracking-widest">The Progress Equation (Prioritizing Consistency)</div>
+                            <div class="text-lg md:text-xl text-amber-400 whitespace-nowrap">
+                                XP = (Tasks × Difficulty) + (Consistency × Days) + (Peer Review × Social Value)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="integration" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-16">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-4">Integration, Curriculum & Impact</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl leading-relaxed">
+                        A critical requirement of The Navigator is that it must not be an additional burden on students or teachers. This section illustrates how the system seamlessly weaves into the daily school routine requiring only 15 minutes, alongside the "hidden curriculum" of mental health, and the resulting institutional value.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-4">
+                        <div class="bg-blue-900 text-white rounded-2xl p-8 h-full shadow-xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 -mr-8 -mt-8 text-white opacity-10 text-9xl">⏱️</div>
+                            <h3 class="text-2xl font-bold mb-6 text-amber-400 relative z-10">The 15-Minute Daily Ritual</h3>
+                            <div class="space-y-6 relative z-10">
+                                <div class="flex">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-800 flex items-center justify-center font-bold border-2 border-amber-400 text-amber-400">5m</div>
+                                    <div class="ml-4">
+                                        <h4 class="font-bold text-lg">Morning Ritual</h4>
+                                        <p class="text-sm text-blue-200 mt-1">Check Random Event, activate "Daily Prompt" for emotional prep.</p>
+                                    </div>
+                                </div>
+                                <div class="flex">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-800 flex items-center justify-center font-bold border-2 border-blue-400 text-blue-300">2m</div>
+                                    <div class="ml-4">
+                                        <h4 class="font-bold text-lg">Brain Breaks</h4>
+                                        <p class="text-sm text-blue-200 mt-1">Mid-lesson alerts for breathing/stretching to reset cognitive focus.</p>
+                                    </div>
+                                </div>
+                                <div class="flex">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-800 flex items-center justify-center font-bold border-2 border-green-400 text-green-400">8m</div>
+                                    <div class="ml-4">
+                                        <h4 class="font-bold text-lg">Closure Activity</h4>
+                                        <p class="text-sm text-blue-200 mt-1">Log "Gratitude Point" and key learnings in physical Quest Log.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 space-y-8">
+                        <div class="bg-amber-50 rounded-2xl p-6 border border-amber-100 flex flex-col sm:flex-row gap-6 items-start">
+                            <div class="text-4xl bg-white p-3 rounded-xl shadow-sm">🧠</div>
+                            <div>
+                                <h4 class="text-xl font-bold text-blue-900 mb-2">The Hidden Curriculum: Mental Health</h4>
+                                <p class="text-slate-600 mb-3 text-sm">Addressing the "Social Recession" through systemic, normalized support.</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-white px-3 py-1 rounded-full text-xs font-semibold text-slate-700 border border-slate-200">Stop the Stigma (Resilience Points)</span>
+                                    <span class="bg-white px-3 py-1 rounded-full text-xs font-semibold text-slate-700 border border-slate-200">Digital Calming Corner</span>
+                                    <span class="bg-white px-3 py-1 rounded-full text-xs font-semibold text-slate-700 border border-slate-200">Spacing Technique (+49% recall)</span>
+                                    <span class="bg-white px-3 py-1 rounded-full text-xs font-semibold text-slate-700 border border-slate-200">Pomodoro Micro-tasks</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col sm:flex-row gap-6 items-start">
+                            <div class="text-4xl bg-white p-3 rounded-xl shadow-sm">👨‍🏫</div>
+                            <div>
+                                <h4 class="text-xl font-bold text-blue-900 mb-2">Teacher as "Journey Facilitator"</h4>
+                                <p class="text-slate-600 mb-3 text-sm">Empowering educators without increasing preparation workloads.</p>
+                                <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+                                    <li><strong>Facilitator Kit:</strong> Ready-made lesson plans (zero prep).</li>
+                                    <li><strong>Volume Meter:</strong> Interactive classroom noise management tool.</li>
+                                    <li><strong>Rapport Building:</strong> Creates a safer, connected learning environment.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute right-0 bottom-0 text-9xl text-slate-50 opacity-5 font-serif font-bold leading-none select-none">ا</div>
+                            <h4 class="text-xl font-bold text-blue-900 mb-3">Cultural Identity: The "Rofa' Alif" Symbolism</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Blending global theories with local resonance. The <strong>الألف المرفوعة</strong> represents leadership: its verticality symbolizes steadfast principles, while its grammatical flexibility represents wisdom in situational management.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 border-t border-slate-100 pt-6">
+                                <div>
+                                    <div class="text-amber-500 font-bold mb-1">Data Analytics</div>
+                                    <div class="text-xs text-slate-500">Proof of character growth for accreditation.</div>
+                                </div>
+                                <div>
+                                    <div class="text-amber-500 font-bold mb-1">Visible Impact</div>
+                                    <div class="text-xs text-slate-500">Improved discipline & campus culture.</div>
+                                </div>
+                                <div>
+                                    <div class="text-amber-500 font-bold mb-1">Market Edge</div>
+                                    <div class="text-xs text-slate-500">"Whole-Child" institution differentiation.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-slate-900 text-slate-400 py-12 text-center text-sm">
+            <div class="max-w-7xl mx-auto px-4">
+                <p class="mb-2 uppercase tracking-widest text-slate-500 text-xs font-bold">OBM Education B2B Proposal</p>
+                <p>Aligns with KSA Vision 2030 (HCDP) & Egypt Edu 2.0.</p>
+                <p class="mt-6 text-slate-600">Interactive SPA Generation © 2026</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Data Storage & State Management
+        const phaseData = {
+            1: {
+                weeks: "Weeks 1-2",
+                title: "The Induction Camp",
+                desc: "A two-day intensive 'Ice-breaking' camp designed to form 'Navigator Crews.' The primary focus is shifting the students' perspective from 'Me' to 'We' via the <strong>Other People Mindset</strong>.",
+                goal: "Establishing trust and baseline collaboration skills before academic pressures begin."
+            },
+            2: {
+                weeks: "Weeks 3-8",
+                title: "Habits Mapping",
+                desc: "Mastery of self-management. Students learn 'Chunking' techniques to break down large assignments and utilize the 'Eisenhower Matrix' for effective task prioritization.",
+                goal: "Equipping students to manage their own time and study schedules effectively."
+            },
+            3: {
+                weeks: "Weeks 9-14",
+                title: "Soft Skills Labs",
+                desc: "Specialized, interactive workshops focusing heavily on Emotional Intelligence, Public Speaking (delivering Elevator Pitches), and Collaborative Problem Solving.",
+                goal: "Building the communication and resilience needed to articulate ideas and handle peer dynamics."
+            },
+            4: {
+                weeks: "Weeks 15-18",
+                title: "The Legacy Project",
+                desc: "Students identify a local community problem (in Egypt or KSA) and design a solution (Environmental, Technical, or Mental Health). Concludes with the 'Navigators’ Bazaar'.",
+                goal: "Applying acquired skills to real-world scenarios and demonstrating growth to parents/stakeholders."
+            }
+        };
+
+        // Core Interaction Handling: Tab Switching (Phygital Section)
+        function switchTab(tabId) {
+            // Reset buttons
+            document.getElementById('tab-physical').className = "flex-1 py-3 px-6 rounded-xl font-bold text-sm transition-all duration-300 text-slate-500 hover:bg-slate-200";
+            document.getElementById('tab-digital').className = "flex-1 py-3 px-6 rounded-xl font-bold text-sm transition-all duration-300 text-slate-500 hover:bg-slate-200";
+            
+            // Hide all content
+            document.getElementById('content-physical').classList.add('hidden');
+            document.getElementById('content-digital').classList.add('hidden');
+
+            // Activate selected
+            document.getElementById(`tab-${tabId}`).className = "flex-1 py-3 px-6 rounded-xl font-bold text-sm transition-all duration-300 bg-white shadow-sm text-blue-900";
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+        }
+
+        // Core Interaction Handling: Timeline selection
+        function selectPhase(phaseId) {
+            // Reset all buttons styling
+            for(let i=1; i<=4; i++) {
+                const btn = document.getElementById(`btn-phase-${i}`);
+                btn.className = "w-full text-left px-4 py-3 rounded-lg border-l-4 border-transparent hover:bg-slate-50 text-slate-600 transition-colors";
+            }
+
+            // Set active button styling
+            const activeBtn = document.getElementById(`btn-phase-${phaseId}`);
+            activeBtn.className = "w-full text-left px-4 py-3 rounded-lg border-l-4 border-amber-500 bg-amber-50 font-semibold text-blue-900 transition-colors";
+
+            // Update Content
+            const contentDiv = document.getElementById('phase-content');
+            contentDiv.style.opacity = 0; // fade out
+            
+            setTimeout(() => {
+                const data = phaseData[phaseId];
+                contentDiv.innerHTML = `
+                    <span class="inline-block py-1 px-3 rounded bg-blue-100 text-blue-800 text-xs font-bold mb-3">${data.weeks}</span>
+                    <h4 class="text-2xl font-bold text-blue-900 mb-3">${data.title}</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">${data.desc}</p>
+                    <div class="flex items-center text-sm text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <span class="mr-2">🎯</span> Goal: ${data.goal}
+                    </div>
+                `;
+                contentDiv.style.opacity = 1; // fade in
+            }, 300);
+        }
+
+        // Initialization & Chart Rendering
+        document.addEventListener('DOMContentLoaded', () => {
+            // Chart configuration defaults
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#64748b';
+
+            // Donut Chart 1: Anxiety
+            const ctxAnxiety = document.getElementById('anxietyChart').getContext('2d');
+            new Chart(ctxAnxiety, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Anxiety/Depression', 'Healthy Baseline'],
+                    datasets: [{
+                        data: [40, 60],
+                        backgroundColor: ['#D97706', '#E2E8F0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    }
+                },
+                plugins: [{
+                    id: 'textCenter1',
+                    beforeDraw: function(chart) {
+                        var width = chart.width, height = chart.height, ctx = chart.ctx;
+                        ctx.restore();
+                        var fontSize = (height / 114).toFixed(2);
+                        ctx.font = "bold " + fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#1E3A8A";
+                        var text = "40%", textX = Math.round((width - ctx.measureText(text).width) / 2), textY = height / 2;
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+            });
+
+            // Donut Chart 2: Isolation
+            const ctxIsolation = document.getElementById('isolationChart').getContext('2d');
+            new Chart(ctxIsolation, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Social Isolation', 'Connected'],
+                    datasets: [{
+                        data: [57, 43],
+                        backgroundColor: ['#1E3A8A', '#E2E8F0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    }
+                },
+                plugins: [{
+                    id: 'textCenter2',
+                    beforeDraw: function(chart) {
+                        var width = chart.width, height = chart.height, ctx = chart.ctx;
+                        ctx.restore();
+                        var fontSize = (height / 114).toFixed(2);
+                        ctx.font = "bold " + fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#D97706";
+                        var text = "57%", textX = Math.round((width - ctx.measureText(text).width) / 2), textY = height / 2;
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+            });
+        });
+    </script>
+</body>
+</html>
